@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nguyen Hoang Nguyen · Academic CV</title>
+  <meta name="description" content="Nguyen Hoang Nguyen: undergraduate researcher in AI at UIT, VNU-HCM. Vision-Language-Action models for robotics, adversarial robustness of multimodal models, reinforcement learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fdfdfc;
+      --bg-soft: #f4f5f7;
+      --text: #1b1f27;
+      --muted: #5f6775;
+      --line: #e2e5ea;
+      --accent: #8c1d18;      /* academic crimson */
+      --accent-soft: #f7e9e8;
+      --ongoing: #1f6f43;
+      --ongoing-soft: #e5f3ea;
+    }
+    [data-theme="dark"] {
+      --bg: #121418;
+      --bg-soft: #1b1e24;
+      --text: #e5e7eb;
+      --muted: #9ba3b0;
+      --line: #2b3039;
+      --accent: #f08a80;
+      --accent-soft: #3a2221;
+      --ongoing: #6fd39b;
+      --ongoing-soft: #173325;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+    body {
+      margin: 0;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-size: 17px; line-height: 1.65;
+      color: var(--text); background: var(--bg);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .sans { font-family: "Inter", system-ui, sans-serif; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 12px; top: 12px; background: var(--bg); padding: 6px 10px; z-index: 100; }
+
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    }
+    .nav { max-width: 860px; margin: 0 auto; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: "Inter", sans-serif; }
+    .brand { font-weight: 600; color: var(--text); }
+    .nav ul { list-style: none; display: flex; gap: 18px; margin: 0; padding: 0; align-items: center; flex-wrap: wrap; }
+    .nav ul a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .nav ul a:hover { color: var(--accent); text-decoration: none; }
+    .icon-btn { border: 1px solid var(--line); background: var(--bg-soft); color: var(--text); border-radius: 8px; padding: 3px 9px; cursor: pointer; font-size: 14px; font-family: inherit; }
+
+    main { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    section { padding: 40px 0 4px; }
+    h2 {
+      font-family: "Inter", sans-serif; font-size: 14px; font-weight: 600;
+      letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+      margin: 0 0 18px; padding-bottom: 6px; border-bottom: 2px solid var(--accent);
+    }
+    h3 { font-size: 19px; font-weight: 600; margin: 0 0 2px; line-height: 1.35; }
+
+    /* Header block */
+    .hero { display: grid; grid-template-columns: 150px 1fr; gap: 32px; padding-top: 48px; align-items: start; }
+    .avatar {
+      width: 150px; height: 150px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), #3b2c6b);
+      display: grid; place-items: center; color: #fff; font-size: 56px; font-weight: 700; object-fit: cover;
+    }
+    .hero h1 { font-size: 38px; margin: 0; line-height: 1.15; font-weight: 700; }
+    .role { color: var(--muted); font-style: italic; margin: 4px 0 14px; }
+    .hero p { margin: 0 0 10px; }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; font-family: "Inter", sans-serif; }
+    .btn { padding: 5px 13px; border-radius: 6px; font-size: 13.5px; font-weight: 500; border: 1px solid var(--line); background: var(--bg-soft); color: var(--text); }
+    .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+    .statement { border-left: 3px solid var(--accent); padding: 4px 0 4px 18px; margin: 0; }
+    .kw { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding: 0; list-style: none; font-family: "Inter", sans-serif; }
+    .kw li { font-size: 13px; padding: 3px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+
+    /* Research entries */
+    .research { display: grid; gap: 20px; }
+    .rcard { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--bg); }
+    .rmeta { font-family: "Inter", sans-serif; font-size: 12.5px; color: var(--muted); font-weight: 500; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+    .status { padding: 2px 9px; border-radius: 999px; background: var(--ongoing-soft); color: var(--ongoing); font-weight: 600; }
+    .status::before { content: "●"; margin-right: 5px; font-size: 9px; vertical-align: 2px; }
+    .rcard dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 14px; margin: 12px 0; }
+    .rcard dt { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 3px; }
+    .rcard dd { margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; font-family: "Inter", sans-serif; }
+    .tag { font-size: 12px; padding: 1px 8px; border-radius: 5px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--muted); }
+
+    /* CV-style rows */
+    .entry { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .entry:last-child { border-bottom: 0; }
+    .entry .when { font-family: "Inter", sans-serif; font-size: 13.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .entry .sub { grid-column: 1 / -1; color: var(--muted); font-style: italic; }
+    .entry ul { grid-column: 1 / -1; margin: 4px 0 2px; padding-left: 20px; }
+    .entry li { margin: 2px 0; }
+    .entry .tags { grid-column: 1 / -1; margin-top: 4px; }
+    .award { font-weight: 600; }
+
+    .skills { display: grid; grid-template-columns: 190px 1fr; gap: 8px 20px; margin: 0; }
+    .skills dt { font-weight: 600; }
+    .skills dd { margin: 0; }
+
+    footer { max-width: 860px; margin: 48px auto 0; padding: 22px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; text-align: center; font-family: "Inter", sans-serif; }
+
+    @media (max-width: 680px) {
+      .hero { grid-template-columns: 1fr; gap: 18px; padding-top: 32px; }
+      .avatar { width: 110px; height: 110px; font-size: 42px; }
+      .hero h1 { font-size: 30px; }
+      .nav ul li.hide-sm { display: none; }
+      .rcard dl, .skills { grid-template-columns: 1fr; gap: 2px; }
+      .rcard dd, .skills dd { margin-bottom: 8px; }
+      .entry { grid-template-columns: 1fr; }
+    }
+
+    /* Print / "Save as PDF" → clean one-column CV */
+    @media print {
+      :root, [data-theme="dark"] { --bg: #fff; --bg-soft: #fff; --text: #000; --muted: #444; --line: #ccc; --accent: #8c1d18; --accent-soft: #fff; --ongoing: #1f6f43; --ongoing-soft: #fff; }
+      header, .links, .avatar, footer, .no-print { display: none !important; }
+      body { font-size: 11pt; line-height: 1.45; }
+      main { max-width: none; padding: 0; }
+      .hero { grid-template-columns: 1fr; padding-top: 0; }
+      .hero h1 { font-size: 22pt; }
+      .print-contact { display: block !important; }
+      section { padding-top: 14px; }
+      h2 { margin-bottom: 8px; }
+      .rcard { border: 0; padding: 0; }
+      .rcard, .entry { break-inside: avoid; }
+      a { color: inherit; }
+      @page { margin: 16mm 16mm; }
+    }
+  </style>
+  <script>
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#about">Nguyen Hoang Nguyen</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li class="hide-sm"><a href="#education">Education</a></li>
+        <li class="hide-sm"><a href="#projects">Projects</a></li>
+        <li><a href="#honors">Honors</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button class="icon-btn" onclick="window.print()" title="Print or save as PDF">⎙ PDF</button></li>
+        <li><button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode">◐</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ABOUT -->
+    <section id="about" class="hero">
+      <!-- Photo: img/profile.jpg (falls back to an initial if missing) -->
+      <img class="avatar" src="img/profile.jpg" alt="Nguyen Hoang Nguyen" onerror="this.outerHTML='<div class=&quot;avatar&quot; aria-hidden=&quot;true&quot;>N</div>'" />
+      <div>
+        <h1>Nguyen Hoang Nguyen</h1>
+        <div class="role">Undergraduate Researcher in Artificial Intelligence · University of Information Technology, VNU-HCM</div>
+        <!-- Add advisor / lab here if you like, e.g.:
+             <p>I work with <a href="...">Dr. ...</a> at the <a href="...">... Lab</a>.</p> -->
+        <p>
+          I am a B.S. student in Artificial Intelligence (GPA 9.34/10). My research covers
+          <strong>embodied AI</strong> and the <strong>robustness of multimodal models</strong>.
+          I am currently studying how <strong>Vision-Language-Action (VLA) models</strong> can process visual input
+          more efficiently and with less distraction for robot control, and how
+          <strong>adversarial perturbations</strong> compromise the retrieval and zero-shot abilities of
+          vision-language models.
+        </p>
+        <p>
+          My background is in reinforcement learning (PPO, SAC, self-play, curriculum learning) and computer vision.
+          I have applied it in national and international competitions, including a
+          <strong>1st Prize at the National Olympic AI 2025</strong>.
+        </p>
+        <p class="print-contact" style="display:none">
+          Ho Chi Minh City, Vietnam · nhnguyen2527@gmail.com · linkedin.com/in/hnguyen2527 · github.com/bimcaucau
+        </p>
+        <div class="links">
+          <a class="btn" href="mailto:nhnguyen2527@gmail.com">Email</a>
+          <a class="btn" href="https://github.com/bimcaucau" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" href="https://linkedin.com/in/hnguyen2527" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="btn" href="CV_NguyenHoangNguyen.pdf" target="_blank" rel="noopener">CV (PDF) ↗</a>
+          <!-- <a class="btn" href="https://scholar.google.com/...">Google Scholar ↗</a> -->
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section id="interests">
+      <h2>Research Interests</h2>
+      <p class="statement">
+        I want to build multimodal and embodied AI systems that are <em>efficient</em> enough to run in a robot's
+        control loop and <em>reliable</em> enough to trust when their inputs are cluttered, shifted or adversarial.
+      </p>
+      <ul class="kw">
+        <li>Vision-Language-Action Models</li>
+        <li>Efficient VLM Inference</li>
+        <li>Adversarial Robustness</li>
+        <li>Multimodal Representation Learning</li>
+        <li>Reinforcement Learning for Control</li>
+        <li>Robot Learning &amp; Simulation</li>
+      </ul>
+    </section>
+
+    <!-- CURRENT RESEARCH -->
+    <section id="research">
+      <h2>Current Research</h2>
+      <div class="research">
+        <article class="rcard">
+          <div class="rmeta"><span class="status">Ongoing</span><span>Embodied AI · Efficient Inference</span></div>
+          <h3>Visual Token Pruning for Vision-Language-Action Robot Controllers</h3>
+          <dl>
+            <dt>Problem</dt>
+            <dd>VLA policies send hundreds of visual tokens per frame through a large VLM backbone. This makes
+                each control step slow, and lets task-irrelevant parts of the scene distract the policy.</dd>
+            <dt>Approach</dt>
+            <dd>I am investigating token-pruning strategies that keep only the visual tokens relevant to the
+                instruction and the manipulation target before they reach the language model.</dd>
+            <dt>Goals</dt>
+            <dd>Lower VLM inference latency for real-time control, and better robustness to visual distractors
+                without loss of task success.</dd>
+          </dl>
+          <div class="tags"><span class="tag">VLA</span><span class="tag">Token Pruning</span><span class="tag">VLM Efficiency</span><span class="tag">Robot Manipulation</span><span class="tag">MuJoCo / ROS2</span></div>
+        </article>
+
+        <article class="rcard">
+          <div class="rmeta"><span class="status">Ongoing</span><span>Trustworthy ML · Multimodal Learning</span></div>
+          <h3>Adversarial Attacks on Multimodal Models</h3>
+          <dl>
+            <dt>Problem</dt>
+            <dd>Vision-language models are used for cross-modal retrieval and zero-shot classification, but their
+                shared embedding space can be steered by small, targeted input perturbations.</dd>
+            <dt>Approach</dt>
+            <dd>I am designing adversarial attacks that disrupt image–text alignment, aimed specifically at
+                degrading <strong>retrieval</strong> and <strong>zero-shot classification</strong> performance.</dd>
+            <dt>Goals</dt>
+            <dd>Characterize how vulnerable multimodal models are, and inform future defenses and
+                robustness evaluation.</dd>
+          </dl>
+          <div class="tags"><span class="tag">Adversarial Attack</span><span class="tag">Vision-Language Models</span><span class="tag">Cross-modal Retrieval</span><span class="tag">Zero-shot Classification</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS placeholder -->
+    <section id="publications">
+      <h2>Publications</h2>
+      <p style="color:var(--muted); font-style:italic; margin:0">Manuscripts in preparation from the research above.</p>
+      <!-- When you have a paper, add it like:
+      <div class="entry">
+        <div><strong>Paper Title</strong><br><strong>N. H. Nguyen</strong>, A. Coauthor, B. Advisor</div>
+        <div class="when">VENUE 2027</div>
+        <div class="tags"><a class="tag" href="...">Paper</a><a class="tag" href="...">Code</a></div>
+      </div> -->
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div><strong>University of Information Technology, VNU-HCM</strong></div>
+        <div class="when">Sep 2024 – Present</div>
+        <div class="sub">B.S. in Artificial Intelligence · GPA 9.34 / 10</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Research Projects</h2>
+
+      <div class="entry">
+        <div><strong>Curriculum Self-Play for Multi-Agent Combat</strong> <span class="sans" style="font-size:13.5px">· <a href="https://github.com/bimcaucau/tank_game_rl" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+        <div class="when">Aug 2026</div>
+        <ul>
+          <li>Built a Pygame tank-combat engine with environments staged for curriculum learning.</li>
+          <li>Trained agents through a curriculum (movement → shooting → self-play), using PPO for the self-play stage.</li>
+        </ul>
+        <div class="tags"><span class="tag">PPO</span><span class="tag">Self-play</span><span class="tag">Curriculum Learning</span></div>
+      </div>
+
+      <div class="entry">
+        <div><strong>Autonomous Drone Control with Off-Policy Reinforcement Learning</strong> <span class="sans" style="font-size:13.5px">· <a href="https://github.com/bimcaucau/multistep_sac_drone_mujoco" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+        <div class="when">Jun 2026</div>
+        <ul>
+          <li>Built an RL-based autonomous drone controller in the MuJoCo physics simulator.</li>
+          <li>Implemented and compared Soft Actor-Critic (SAC) with Multi-Step SAC on continuous-control tasks.</li>
+        </ul>
+        <div class="tags"><span class="tag">SAC</span><span class="tag">Continuous Control</span><span class="tag">MuJoCo</span></div>
+      </div>
+
+      <div class="entry">
+        <div><strong>Natural Evolution Strategies for Simulated Creature Evolution</strong> <span class="sans" style="font-size:13.5px">· <a href="https://github.com/bimcaucau/xNES_demo" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+        <div class="when">Dec 2025</div>
+        <ul>
+          <li>Built an educational simulation of a simple civilization's growth to study NES and xNES.</li>
+          <li>Encoded neural-network parameters as genomes and implemented xNES optimization from scratch in NumPy.</li>
+        </ul>
+        <div class="tags"><span class="tag">xNES</span><span class="tag">Neuroevolution</span></div>
+      </div>
+
+      <div class="entry">
+        <div><strong>Temporal-Aware Multimodal Retrieval for Video Event Search</strong> <span class="sans" style="font-size:13.5px">· <a href="https://github.com/bimcaucau/aichallenge-retrieval-project" target="_blank" rel="noopener">GitHub ↗</a></span></div>
+        <div class="when">Jul – Nov 2025</div>
+        <div class="sub">Runner-up, Ho Chi Minh City AI Challenge 2025</div>
+        <ul>
+          <li>Built a system that retrieves images and video from text queries, audio evidence and visual clues.</li>
+          <li>Designed temporal-aware search algorithms and integrated the BEiT-3 and MetaCLIP2 embedding models.</li>
+        </ul>
+        <div class="tags"><span class="tag">BEiT-3</span><span class="tag">MetaCLIP2</span><span class="tag">Vector Search</span></div>
+      </div>
+
+      <div class="entry">
+        <div><strong>Deep RL for Energy-Efficient Resource Allocation in Virtual Networks</strong></div>
+        <div class="when">Oct – Dec 2025</div>
+        <div class="sub">Encouragement Prize, Viettel AI Race 2025</div>
+        <ul>
+          <li>Framed energy allocation across virtual network cells as a constrained sequential decision problem.</li>
+          <li>Implemented a Dueling DQN agent that learns allocation policies under operational constraints.</li>
+        </ul>
+        <div class="tags"><span class="tag">Dueling DQN</span><span class="tag">Constrained RL</span></div>
+      </div>
+
+      <div class="entry">
+        <div><strong>Fisheye-Camera Vehicle Detection with GAN-based Night-Time Augmentation</strong></div>
+        <div class="when">May – Jul 2025</div>
+        <div class="sub">6th Place, AI City Challenge 2025, Track 4</div>
+        <ul>
+          <li>Built a lightweight detection pipeline for vehicles in heavily distorted fisheye images.</li>
+          <li>Used CycleGAN to generate synthetic night-time images, reducing the domain gap from day to night.</li>
+        </ul>
+        <div class="tags"><span class="tag">Object Detection</span><span class="tag">CycleGAN</span><span class="tag">Domain Adaptation</span></div>
+      </div>
+    </section>
+
+    <!-- HONORS -->
+    <section id="honors">
+      <h2>Honors &amp; Awards</h2>
+      <div class="entry"><div><span class="award">1st Prize</span>, National Olympic AI 2025</div><div class="when">Dec 2025</div></div>
+      <div class="entry"><div><span class="award">Encouragement Prize</span>, Viettel AI Race 2025</div><div class="when">Dec 2025</div></div>
+      <div class="entry"><div><span class="award">Runner-up</span>, AI Challenge Ho Chi Minh City 2025</div><div class="when">Nov 2025</div></div>
+      <div class="entry"><div><span class="award">Runner-up</span>, Olympic AI Southside 2025</div><div class="when">Nov 2025</div></div>
+      <div class="entry"><div><span class="award">6th Place</span>, AI City Challenge 2025, Track 4: Fisheye Detection</div><div class="when">Aug 2025</div></div>
+      <div class="entry"><div><span class="award">3rd Prize</span>, Vietnamese National Student Mathematical Olympiad, Calculus</div><div class="when">Apr 2025</div></div>
+      <div class="entry"><div><span class="award">Encouragement Prize</span>, Vietnamese National Student Mathematical Olympiad, Linear Algebra</div><div class="when">Apr 2025</div></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <dl class="skills">
+        <dt>Research Areas</dt>
+        <dd>Reinforcement Learning (PPO, SAC, DQN, self-play), Vision-Language &amp; VLA models, Adversarial Attacks, Computer Vision (detection, OCR), Generative Models (VAE, Diffusion, GAN), Knowledge Distillation</dd>
+        <dt>Frameworks</dt>
+        <dd>PyTorch, Transformers, Stable-Baselines3, Gymnasium, OpenCV, vLLM, Vector Databases</dd>
+        <dt>Robotics &amp; Simulation</dt>
+        <dd>MuJoCo, Gazebo, ROS2</dd>
+        <dt>Programming</dt>
+        <dd>Python, C++</dd>
+      </dl>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="no-print">
+      <h2>Contact</h2>
+      <p>
+        I'm looking for research collaborations and internships in embodied AI and trustworthy multimodal learning.
+        Email: <a href="mailto:nhnguyen2527@gmail.com">nhnguyen2527@gmail.com ↗</a>
+      </p>
+      <p class="sans" style="font-size:14px"><a href="index.html">← General profile</a></p>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Nguyen Hoang Nguyen · Ho Chi Minh City, Vietnam · Hosted on GitHub Pages</footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+  </script>
+</body>
+</html>
